@@ -1,0 +1,42 @@
+[
+  {
+    "request": "getting through hard times",
+    "expected_themes": [
+      "perseverance",
+      "hope",
+      "faith"
+    ]
+  },
+  {
+    "request": "songs about trusting God",
+    "expected_themes": [
+      "faith",
+      "trust",
+      "hope"
+    ]
+  },
+  {
+    "request": "songs about being thankful",
+    "expected_themes": [
+      "gratitude",
+      "thanksgiving"
+    ]
+  },
+  {
+    "request": "songs about courage",
+    "expected_themes": [
+      "courage",
+      "empowerment",
+      "faith"
+    ]
+  },
+  {
+    "request": "songs about God's love",
+    "expected_themes": [
+      "love",
+      "divine love",
+      "faith",
+      "grace"
+    ]
+  }
+]

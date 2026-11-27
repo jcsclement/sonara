@@ -131,7 +131,16 @@ function ChatPanel() {
               {message.text
                 .split("\n")
                 .map((line, i) => (
-                  <div key={i}>{line}</div>
+                  <div
+                    key={i}
+                    className={
+                      message.role === "sonara" && i === 0
+                        ? "interpreted-label"
+                        : undefined
+                    }
+                  >
+                    {line}
+                  </div>
                 ))}
             </div>
 

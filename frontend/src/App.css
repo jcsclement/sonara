@@ -342,6 +342,19 @@ textarea {
   line-height: 1.5;
 }
 
+.message > div:empty {
+  min-height: 1.5em;
+}
+
+.interpreted-label {
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .interpreted-label {
+  color: #c4b5fd;
+}
+
 .message-row.user .message {
   background: #111827;
   color: white;
@@ -351,6 +364,7 @@ textarea {
 
 .message-row.sonara .message {
   background: white;
+  text-align: left;
 
   border: 1px solid #e5e7eb;
 
@@ -425,7 +439,28 @@ textarea {
   border-left: 1px solid #e5e7eb;
 
   min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
 }
+
+
+/* Related songs panel */
+
+.related-panel {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+/* Empty state */
 
 .related-empty {
   padding: 60px 30px;
@@ -433,6 +468,8 @@ textarea {
   text-align: center;
 
   color: #9ca3af;
+
+  overflow-y: auto;
 }
 
 .related-icon {
@@ -466,16 +503,21 @@ textarea {
   line-height: 1.5;
 }
 
+
+/* Selected song */
+
 .selected-song {
-  margin: 20px;
+  margin: 16px;
 
-  padding: 16px;
+  padding: 14px 16px;
 
-  border-radius: 12px;
+  border-radius: 10px;
 
-  background: #f8fafc;
+  background: #f0f4ff;
 
   border: 1px solid #e5e7eb;
+
+  flex-shrink: 0;
 }
 
 .selected-label {
@@ -489,21 +531,150 @@ textarea {
 }
 
 .selected-song h3 {
-  margin: 8px 0;
+  margin: 7px 0;
 
   font-size: 14px;
+
+  font-weight: 600;
+
+  color: #111827;
 }
 
+
+/* Similar songs section */
+
+.similar-songs {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+
+  border-top: 1px solid #f0f0f0;
+}
+
+
+/* Similar songs heading */
+
+.similar-title {
+  padding: 14px 16px 8px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+
+  color: #9ca3af;
+
+  position: sticky;
+  top: 0;
+
+  background: white;
+
+  z-index: 1;
+}
+
+
+/* Similar song row */
+
+.similar-song {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 12px 16px;
+
+  border-bottom: 1px solid #f3f4f6;
+
+  background: white;
+}
+
+.similar-song:hover {
+  background: #f9fafb;
+}
+
+
+/* Rank */
+
+.similar-rank {
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+
+  border-radius: 6px;
+
+  background: #f3f4f6;
+
+  color: #6b7280;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 10px;
+
+  font-weight: 600;
+}
+
+
+/* Song information */
+
+.similar-info {
+  min-width: 0;
+
+  flex: 1;
+}
+
+.similar-song-title {
+  font-size: 13px;
+
+  font-weight: 600;
+
+  line-height: 1.35;
+
+  color: #111827;
+}
+
+
+/* Themes */
+
+.similar-info .themes {
+  margin-top: 5px;
+}
+
+
+/* Distance */
+
+.similar-distance {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  font-size: 10px;
+
+  color: #9ca3af;
+}
+
+
+/* Loading / empty messages */
+
 .coming-soon {
-  margin: 20px;
+  margin: 16px;
 
   padding: 20px;
 
   border: 1px dashed #d1d5db;
 
-  border-radius: 12px;
+  border-radius: 10px;
 
   text-align: center;
+
+  flex-shrink: 0;
 }
 
 .coming-soon span {
@@ -515,13 +686,14 @@ textarea {
 }
 
 .coming-soon p {
+  margin: 6px 0 0;
+
   font-size: 12px;
 
   line-height: 1.5;
 
   color: #9ca3af;
 }
-
 
 /* FOOTER */
 
@@ -602,4 +774,398 @@ textarea {
 
 .pane-title h2 {
   color: #111827 !important;
+}
+
+```css
+/* -------------------------------- */
+/* SONG SEARCH */
+/* -------------------------------- */
+
+.song-search {
+  margin: 12px 12px 8px;
+
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 0 10px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 8px;
+
+  color: #9ca3af;
+
+  flex-shrink: 0;
+}
+
+.song-search:focus-within {
+  background: white;
+  border-color: #cbd5e1;
+}
+
+.song-search input {
+  flex: 1;
+
+  min-width: 0;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  font-size: 12px;
+
+  color: #111827;
+}
+
+.song-search input::placeholder {
+  color: #9ca3af;
+}
+
+.clear-search {
+  width: 20px;
+  height: 20px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #9ca3af;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  border-radius: 4px;
+}
+
+.clear-search:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+
+/* -------------------------------- */
+/* NO SEARCH RESULTS */
+/* -------------------------------- */
+
+.no-search-results {
+  padding: 40px 20px;
+
+  text-align: center;
+
+  color: #9ca3af;
+}
+
+.no-search-results p {
+  margin: 0 0 5px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: #6b7280;
+}
+
+.no-search-results span {
+  font-size: 11px;
+}
+
+/* -------------------------------- */
+/* HEADER ACTIONS */
+/* -------------------------------- */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  background: white;
+  color: #374151;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: #f3f4f6;
+}
+
+
+/* -------------------------------- */
+/* DARK MODE */
+/* -------------------------------- */
+
+html[data-theme="dark"] body {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+html[data-theme="dark"] .header {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .brand-name {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .brand-subtitle {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .header-status {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  background: #4b5563;
+}
+
+
+/* -------------------------------- */
+/* DARK MODE - LEFT PANE */
+/* -------------------------------- */
+
+html[data-theme="dark"] .left-pane {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .pane-title {
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .pane-title h2 {
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .pane-title p {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .song-search {
+  background: #111827;
+  border-color: #374151;
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .song-search:focus-within {
+  background: #111827;
+  border-color: #4b5563;
+}
+
+html[data-theme="dark"] .song-search input {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .song-search input::placeholder {
+  color: #6b7280;
+}
+
+html[data-theme="dark"] .song-item {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .song-item:hover {
+  background: #374151;
+}
+
+html[data-theme="dark"] .song-item.selected {
+  background: #263653;
+}
+
+html[data-theme="dark"] .song-title {
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .song-icon {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .theme {
+  background: #374151;
+  color: #d1d5db;
+}
+
+
+/* -------------------------------- */
+/* DARK MODE - PAGINATION */
+/* -------------------------------- */
+
+html[data-theme="dark"] .pagination {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .pagination button {
+  color: #d1d5db;
+}
+
+html[data-theme="dark"] .pagination button:disabled {
+  color: #4b5563;
+}
+
+html[data-theme="dark"] .pagination span {
+  color: #9ca3af;
+}
+
+
+/* -------------------------------- */
+/* DARK MODE - CENTER */
+/* -------------------------------- */
+
+html[data-theme="dark"] .center-pane {
+  background: #111827;
+}
+
+html[data-theme="dark"] .chat-panel {
+  background: #111827;
+}
+
+html[data-theme="dark"] .chat-header {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .chat-header h2 {
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .chat-header p {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .messages {
+  background: #111827;
+}
+
+html[data-theme="dark"] .messages .message-row.sonara .message {
+  background: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .chat-input-area {
+  background: #1f2937;
+  border-color: #4b5563;
+}
+
+html[data-theme="dark"] .chat-input-area textarea {
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .chat-input-area textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+
+/* -------------------------------- */
+/* DARK MODE - RIGHT PANE */
+/* -------------------------------- */
+
+html[data-theme="dark"] .right-pane {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .related-empty {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .related-empty h3 {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .related-icon {
+  background: #374151;
+}
+
+html[data-theme="dark"] .selected-song {
+  background: #263653;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .selected-song h3 {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .similar-songs {
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .similar-title {
+  background: #1f2937;
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .similar-song {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .similar-song:hover {
+  background: #374151;
+}
+
+html[data-theme="dark"] .similar-song-title {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .similar-rank {
+  background: #374151;
+  color: #d1d5db;
+}
+
+html[data-theme="dark"] .similar-distance {
+  color: #6b7280;
+}
+
+html[data-theme="dark"] .coming-soon {
+  border-color: #4b5563;
+}
+
+
+/* -------------------------------- */
+/* DARK MODE - FOOTER */
+/* -------------------------------- */
+
+html[data-theme="dark"] .footer {
+  background: #1f2937;
+  border-color: #374151;
+  color: #6b7280;
 }

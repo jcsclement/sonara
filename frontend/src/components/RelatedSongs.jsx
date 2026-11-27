@@ -1,6 +1,14 @@
 import { Link2 } from "lucide-react";
 
-function RelatedSongs({ selectedSong }) {
+function RelatedSongs({
+  selectedSong,
+  similarSongs = [],
+  loading = false,
+}) {
+
+  // --------------------------------------------------
+  // Nothing selected
+  // --------------------------------------------------
 
   if (!selectedSong) {
 
@@ -23,15 +31,27 @@ function RelatedSongs({ selectedSong }) {
   }
 
 
+  // --------------------------------------------------
+  // Selected song + similar songs
+  // --------------------------------------------------
+
   return (
     <div className="related-panel">
 
       <div className="pane-title">
+
         <div>
           <h2>Related Songs</h2>
-          <p>Based on themes</p>
+
+          <p>
+            Based on song similarity
+          </p>
         </div>
+
       </div>
+
+
+      {/* Selected song */}
 
       <div className="selected-song">
 
@@ -39,34 +59,127 @@ function RelatedSongs({ selectedSong }) {
           Selected song
         </div>
 
-        <h3>{selectedSong.title}</h3>
+        <h3>
+          {selectedSong.title}
+        </h3>
 
         <div className="themes">
 
-          {(selectedSong.themes || []).map((theme) => (
-            <span
-              className="theme"
-              key={theme}
-            >
-              {theme}
-            </span>
-          ))}
+          {(selectedSong.themes || []).map(
+            (theme) => (
+              <span
+                className="theme"
+                key={theme}
+              >
+                {theme}
+              </span>
+            )
+          )}
 
         </div>
 
       </div>
 
 
-      <div className="coming-soon">
+      {/* Loading */}
 
-        <span>Coming next</span>
+      {loading && (
 
-        <p>
-          Sonara will find songs with
-          related themes here.
-        </p>
+        <div className="coming-soon">
 
-      </div>
+          <span>Finding similar songs...</span>
+
+          <p>
+            Sonara is searching the song
+            repository.
+          </p>
+
+        </div>
+
+      )}
+
+
+      {/* Similar songs */}
+
+      {!loading && similarSongs.length > 0 && (
+
+        <div className="similar-songs">
+
+          <div className="similar-title">
+            Similar songs
+          </div>
+
+          {similarSongs.map(
+            (song, index) => (
+
+              <div
+                className="similar-song"
+                key={song.id || `${song.title}-${index}`}
+              >
+
+                <div className="similar-rank">
+                  {index + 1}
+                </div>
+
+
+                <div className="similar-info">
+
+                  <div className="similar-song-title">
+                    {song.title}
+                  </div>
+
+                  <div className="themes">
+
+                    {(song.themes || "")
+                      .split(",")
+                      .map((theme) => (
+                        <span
+                          className="theme"
+                          key={theme.trim()}
+                        >
+                          {theme.trim()}
+                        </span>
+                      ))}
+
+                  </div>
+
+                </div>
+
+
+                <div className="similar-distance">
+
+                  {typeof song.distance === "number"
+                    ? song.distance.toFixed(4)
+                    : ""}
+
+                </div>
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+      )}
+
+
+      {/* No results */}
+
+      {!loading && similarSongs.length === 0 && (
+
+        <div className="coming-soon">
+
+          <span>No similar songs found</span>
+
+          <p>
+            Sonara could not find related
+            songs for this selection.
+          </p>
+
+        </div>
+
+      )}
 
     </div>
   );

@@ -1,7 +1,12 @@
-import { Music } from "lucide-react";
+import { Music, Search, X } from "lucide-react";
 
-function SongList({ songs, selectedSong, onSelectSong }) {
-
+function SongList({
+  songs,
+  selectedSong,
+  onSelectSong,
+  searchText,
+  onSearchChange,
+}) {
   return (
     <div className="song-list-container">
 
@@ -12,51 +17,93 @@ function SongList({ songs, selectedSong, onSelectSong }) {
         </div>
       </div>
 
+      <div className="song-search">
+
+        <Search size={15} />
+
+        <input
+          type="text"
+          value={searchText}
+          onChange={(event) =>
+            onSearchChange(event.target.value)
+          }
+          placeholder="Search songs or themes..."
+          aria-label="Search songs or themes"
+        />
+
+        {searchText && (
+          <button
+            type="button"
+            className="clear-search"
+            onClick={() => onSearchChange("")}
+            aria-label="Clear search"
+          >
+            <X size={14} />
+          </button>
+        )}
+
+      </div>
+
       <div className="song-list">
 
-        {songs.map((song, index) => {
+        {songs.length === 0 ? (
 
-          const isSelected =
-            selectedSong?.title === song.title;
+          <div className="no-search-results">
+            <p>No songs found</p>
+            <span>
+              Try a different song title or theme.
+            </span>
+          </div>
 
-          return (
-            <button
-              key={`${song.title}-${index}`}
-              className={`song-item ${
-                isSelected ? "selected" : ""
-              }`}
-              onClick={() => onSelectSong(song)}
-            >
+        ) : (
 
-              <div className="song-icon">
-                <Music size={16} />
-              </div>
+          songs.map((song, index) => {
 
-              <div className="song-info">
+            const isSelected =
+              selectedSong?.title === song.title;
 
-                <div className="song-title">
-                  {song.title}
+            return (
+              <button
+                key={song.title + "-" + index}
+                className={
+                  "song-item" +
+                  (isSelected ? " selected" : "")
+                }
+                onClick={() => onSelectSong(song)}
+              >
+
+                <div className="song-icon">
+                  <Music size={16} />
                 </div>
 
-                <div className="themes">
+                <div className="song-info">
 
-                  {(song.themes || []).map((theme) => (
-                    <span
-                      className="theme"
-                      key={theme}
-                    >
-                      {theme}
-                    </span>
-                  ))}
+                  <div className="song-title">
+                    {song.title}
+                  </div>
+
+                  <div className="themes">
+
+                    {(song.themes || []).map(
+                      (theme) => (
+                        <span
+                          className="theme"
+                          key={theme}
+                        >
+                          {theme}
+                        </span>
+                      )
+                    )}
+
+                  </div>
 
                 </div>
 
-              </div>
+              </button>
+            );
+          })
 
-            </button>
-          );
-
-        })}
+        )}
 
       </div>
 
